@@ -1,0 +1,26 @@
+<div class="card">
+    <h2>已有知识库</h2>
+    {% if kbs %}
+    <table>
+        <thead><tr><th>名称</th><th>描述</th><th>片段</th><th>操作</th></tr></thead>
+        <tbody>
+        {% for kb in kbs %}
+        <tr>
+            <td><a href="/knowledge/{{ kb.name }}"><strong>{{ kb.name }}</strong></a></td>
+            <td>{{ kb.description or '-' }}</td>
+            <td><span class="badge">{{ kb.document_count }}</span></td>
+            <td>
+                <button class="danger"
+                        hx-delete="/api/knowledge/{{ kb.name }}"
+                        hx-target="#kb-list"
+                        hx-swap="outerHTML"
+                        hx-confirm="确定要删除「{{ kb.name }}」及其所有文档吗？">删除</button>
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty">📭 暂无知识库。在上方创建第一个。</div>
+    {% endif %}
+</div>

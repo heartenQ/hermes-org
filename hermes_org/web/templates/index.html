@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Hermes-Org 仪表盘{% endblock %}
+{% block content %}
+{% set active_page = 'dashboard' %}
+
+<div class="card">
+    <h2>📊 系统状态</h2>
+    <table>
+        <tr><td>知识库数量</td><td><strong>{{ kb_count }}</strong></td></tr>
+        <tr><td>文档片段总数</td><td><strong>{{ total_chunks }}</strong></td></tr>
+        <tr><td>Embedding 后端</td><td><code>{{ embedding_backend }}</code></td></tr>
+        <tr><td>向量存储</td><td><code>{{ vector_backend }}</code></td></tr>
+    </table>
+</div>
+
+<div class="card">
+    <h2>📚 知识库一览</h2>
+    {% if kbs %}
+    <table>
+        <thead><tr><th>名称</th><th>描述</th><th>片段数</th></tr></thead>
+        <tbody>
+        {% for kb in kbs %}
+        <tr>
+            <td><a href="/knowledge/{{ kb.name }}">{{ kb.name }}</a></td>
+            <td>{{ kb.description or '-' }}</td>
+            <td><span class="badge">{{ kb.document_count }}</span></td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty">📭 暂无知识库。<a href="/knowledge">去创建第一个 →</a></div>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h2>🔗 API 端点</h2>
+    <table>
+        <tr><td><code>GET</code></td><td>/api/knowledge</td><td>列出知识库</td></tr>
+        <tr><td><code>POST</code></td><td>/api/knowledge</td><td>创建知识库</td></tr>
+        <tr><td><code>POST</code></td><td>/api/knowledge/{name}/documents</td><td>上传文档</td></tr>
+        <tr><td><code>POST</code></td><td>/api/knowledge/{name}/retrieve</td><td>检索测试</td></tr>
+        <tr><td><code>GET</code></td><td>/api/admin/health</td><td>健康检查</td></tr>
+    </table>
+</div>
+{% endblock %}

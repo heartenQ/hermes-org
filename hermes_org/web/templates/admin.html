@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}管理{% endblock %}
+{% block content %}
+{% set active_page = 'admin' %}
+
+<div class="card">
+    <h2>⚙️ 系统管理</h2>
+    <table>
+        <tr><td>服务状态</td><td><span class="badge" style="background:#dcfce7;color:#166534">● Healthy</span></td></tr>
+        <tr><td>知识库数量</td><td><strong>{{ kb_count }}</strong></td></tr>
+        <tr><td>文档片段总数</td><td><strong>{{ total_chunks }}</strong></td></tr>
+    </table>
+</div>
+
+<div class="card">
+    <h2>📋 知识库列表</h2>
+    {% if kbs %}
+    <table>
+        <thead><tr><th>名称</th><th>描述</th><th>文档数</th><th>片段数</th></tr></thead>
+        <tbody>
+        {% for kb in kbs %}
+        <tr>
+            <td><strong>{{ kb.name }}</strong></td>
+            <td>{{ kb.description or '-' }}</td>
+            <td><span class="badge">{{ kb.document_count }}</span></td>
+            <td>{{ kb.chunk_count or '-' }}</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty">📭 暂无知识库。</div>
+    {% endif %}
+</div>
+{% endblock %}

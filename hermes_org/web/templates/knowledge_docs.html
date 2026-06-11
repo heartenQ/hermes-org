@@ -1,0 +1,24 @@
+<div class="card">
+    <h2>📄 文档列表</h2>
+    {% if documents %}
+    <table>
+        <thead><tr><th>文档名</th><th>操作</th></tr></thead>
+        <tbody>
+        {% for doc in documents %}
+        <tr>
+            <td>{{ doc.doc_name }}</td>
+            <td>
+                <button class="danger" style="font-size:0.8em; padding:4px 8px"
+                        hx-delete="/api/knowledge/{{ kb_name }}/documents/{{ doc.doc_name }}"
+                        hx-target="#doc-list"
+                        hx-swap="outerHTML"
+                        hx-confirm="确定要删除「{{ doc.doc_name }}」吗？">删除</button>
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty">📭 暂无文档。上传一个开始吧。</div>
+    {% endif %}
+</div>

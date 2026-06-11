@@ -1,0 +1,69 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hermes-org"
+version = "0.1.0"
+description = "Team-oriented AI agent built on Hermes Agent — Feishu-native, per-user memory isolation, layered skills, embedded RAG knowledge retrieval"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+keywords = ["hermes", "hermes-agent", "team-agent", "feishu", "lark", "rag", "ai-agent", "llm", "knowledge-base", "team-collaboration"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Communications :: Chat",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+authors = [{ name = "Hermes-Org Contributors" }]
+
+[project.urls]
+Repository = "https://github.com/your-org/hermes-org"
+"Built on" = "https://github.com/NousResearch/hermes-agent"
+"RAG Reference" = "https://github.com/infiniflow/ragflow"
+dependencies = [
+    "hermes-agent>=0.13.0",
+    "fastapi>=0.133.0",
+    "uvicorn[standard]>=0.41.0",
+    "jinja2>=3.1.0",
+    "python-multipart>=0.0.18",
+    "aiofiles>=24.0",
+    "sqlite-vec>=0.1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.0",
+    "pytest-asyncio>=1.3.0",
+    "pytest-cov>=6.0",
+    "pytest-mock>=3.14",
+    "httpx>=0.28.0",
+]
+
+[tool.uv.sources]
+hermes-agent = { path = "D:/code_github/hermes-agent" }
+
+[project.scripts]
+hermes-org = "hermes_org.server:main"
+
+[tool.setuptools.packages.find]
+include = ["hermes_org", "hermes_org.*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "integration: marks tests requiring external services",
+]
+
+[tool.coverage.run]
+source = ["hermes_org"]
+omit = ["tests/*", "*/__init__.py"]
+
+[tool.coverage.report]
+fail_under = 85

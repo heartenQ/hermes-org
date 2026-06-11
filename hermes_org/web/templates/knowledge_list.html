@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}知识库管理{% endblock %}
+{% block content %}
+{% set active_page = 'knowledge' %}
+
+<div class="card">
+    <h2>📚 知识库管理</h2>
+    <p style="color:var(--muted); margin-bottom:16px">管理团队知识库：创建、上传文档、检索测试</p>
+
+    <!-- Create KB form (htmx) -->
+    <form hx-post="/api/knowledge"
+          hx-target="#kb-list"
+          hx-swap="outerHTML"
+          hx-on::after-request="this.reset()">
+        <div class="form-row">
+            <input type="text" name="name" placeholder="知识库名称（英文）" required style="flex:2">
+            <input type="text" name="description" placeholder="描述（可选）" style="flex:3">
+            <button type="submit" class="primary">创建</button>
+        </div>
+    </form>
+</div>
+
+<div id="kb-list">
+    {% include "knowledge_list_items.html" %}
+</div>
+{% endblock %}

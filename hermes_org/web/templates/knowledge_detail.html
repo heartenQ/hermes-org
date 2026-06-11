@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}知识库: {{ kb.name }}{% endblock %}
+{% block content %}
+{% set active_page = 'knowledge' %}
+
+<div class="card">
+    <h2>📁 {{ kb.name }}</h2>
+    <p style="color:var(--muted)">{{ kb.description or '无描述' }} · {{ kb.document_count }} 个文档 · {{ kb.chunk_count }} 个片段</p>
+</div>
+
+<!-- Upload document -->
+<div class="card">
+    <h2>📤 上传文档</h2>
+    <form hx-encoding="multipart/form-data"
+          hx-post="/api/knowledge/{{ kb.name }}/documents"
+          hx-target="#upload-result"
+          hx-swap="innerHTML">
+        <div class="form-row">
+            <input type="file" name="file" accept=".txt,.md,.csv,.json,.yaml,.yml" required>
+            <button type="submit" class="primary">上传</button>
+        </div>
+        <p style="font-size:0.8em; color:var(--muted)">支持: TXT, Markdown, CSV, JSON, YAML (UTF-8编码)</p>
+    </form>
+    <div id="upload-result"></div>
+</div>
+
+<!-- Retrieval test -->
+<div class="card">
+    <h2>🔍 检索测试</h2>
+    <form hx-post="/api/knowledge/{{ kb.name }}/retrieve"
+          hx-target="#retrieve-result"
+          hx-swap="innerHTML">
+        <div class="form-row">
+            <input type="text" name="query" placeholder="输入检索查询..." required>
+            <input type="number" name="top_k" value="5" min="1" max="10" style="width:80px;flex:0">
+            <button type="submit" class="primary">检索</button>
+        </div>
+    </form>
+    <div id="retrieve-result" class="retrieve-result"></div>
+</div>
+
+<!-- Document list -->
+<div id="doc-list">
+    {% include "knowledge_docs.html" %}
+</div>
+
+<div style="margin-top:16px">
+    <a href="/knowledge" class="btn">← 返回知识库列表</a>
+</div>
+{% endblock %}
